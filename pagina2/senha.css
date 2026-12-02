@@ -1,0 +1,598 @@
+/* ==========================================
+   FILA ZERO - Página "Pegar senha"
+   Usa as variáveis (cores, raio, sombra) do style.css da página 1
+   ========================================== */
+
+.pagina-senha {
+  background-color: var(--fundo);
+}
+
+/* ---------- Topo da página ---------- */
+.pag-topo {
+  padding: 48px 0 8px;
+}
+
+.trilha {
+  display: flex;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--texto-suave);
+  margin-bottom: 14px;
+}
+
+.trilha a {
+  color: var(--verde);
+}
+
+.trilha a:hover {
+  text-decoration: underline;
+}
+
+.pag-topo h1 {
+  max-width: 640px;
+  font-size: 46px;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  margin-bottom: 14px;
+}
+
+.pag-topo p {
+  max-width: 560px;
+  font-size: 17px;
+  color: var(--texto-suave);
+}
+
+/* ---------- Layout: formulário à esquerda, senha à direita ---------- */
+.senha-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 40px;
+  align-items: start;
+  padding-top: 36px;
+  padding-bottom: 90px;
+}
+
+/* ---------- Cartão do formulário ---------- */
+.form-card {
+  padding: 32px;
+  background-color: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+
+/* Botões "agora / agendar" (controle segmentado) */
+.modos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 5px;
+  margin-bottom: 30px;
+  border-radius: 50px;
+  background-color: var(--fundo);
+  border: 1px solid var(--borda);
+}
+
+.modo {
+  padding: 11px;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--texto-suave);
+  transition: 0.2s;
+}
+
+.modo:hover {
+  color: var(--texto);
+}
+
+.modo.ativo {
+  background-color: var(--branco);
+  color: var(--verde);
+  box-shadow: 0 2px 8px rgba(14, 124, 123, 0.15);
+}
+
+/* Cada passo do formulário */
+.passo-form {
+  border: none;
+  margin-bottom: 28px;
+}
+
+.passo-form legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.passo-num {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--verde-claro);
+  color: var(--verde);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* Esconde o "bolinha" do radio/checkbox, mas mantém acessível pelo teclado */
+.opcao-ubs input,
+.chip input {
+  position: absolute;
+  opacity: 0;
+}
+
+/* ---------- Passo 1: opções de UBS ---------- */
+.lista-ubs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.opcao-ubs {
+  position: relative;
+  cursor: pointer;
+}
+
+.opcao-caixa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  border: 2px solid var(--borda);
+  border-radius: 16px;
+  transition: 0.2s;
+}
+
+.opcao-ubs:hover .opcao-caixa {
+  border-color: #b9dcd8;
+}
+
+.opcao-texto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.4;
+}
+
+.opcao-texto small {
+  font-size: 13px;
+  color: var(--texto-suave);
+}
+
+.opcao-fila {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--texto-suave);
+  white-space: nowrap;
+}
+
+.opcao-fila strong {
+  font-size: 18px;
+  color: var(--texto);
+}
+
+.opcao-fila .status {
+  margin-left: 6px;
+}
+
+/* Opção marcada */
+.opcao-ubs input:checked + .opcao-caixa {
+  border-color: var(--verde);
+  background-color: var(--verde-claro);
+}
+
+/* ---------- Passo 2 e horários: chips ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  position: relative;
+  cursor: pointer;
+}
+
+.chip span {
+  display: inline-block;
+  padding: 9px 18px;
+  border: 2px solid var(--borda);
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--texto-suave);
+  transition: 0.2s;
+}
+
+.chip:hover span {
+  border-color: #b9dcd8;
+}
+
+.chip input:checked + span {
+  border-color: var(--verde);
+  background-color: var(--verde);
+  color: var(--branco);
+}
+
+/* Foco visível para quem navega pelo teclado */
+.opcao-ubs input:focus-visible + .opcao-caixa,
+.chip input:focus-visible + span,
+.modo:focus-visible,
+.btn:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 2px;
+}
+
+/* ---------- Passo 3: campos de texto ---------- */
+.campo {
+  margin-bottom: 18px;
+}
+
+.campo label,
+.rotulo {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.campo input {
+  width: 100%;
+  padding: 13px 16px;
+  border: 2px solid var(--borda);
+  border-radius: 14px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--texto);
+  background-color: var(--branco);
+  transition: 0.2s;
+}
+
+.campo input:focus {
+  outline: none;
+  border-color: var(--verde);
+  box-shadow: 0 0 0 4px var(--verde-claro);
+}
+
+/* Erro: o JS coloca a classe "invalido" no campo */
+.erro {
+  display: none;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #d9480f;
+}
+
+.campo.invalido input {
+  border-color: var(--coral);
+  background-color: var(--coral-claro);
+}
+
+.campo.invalido .erro {
+  display: block;
+}
+
+/* Data e horário só aparecem no modo agendar */
+.campo-agendar {
+  display: none;
+  margin-bottom: 20px;
+}
+
+.form-card.agendando .campo-agendar {
+  display: block;
+}
+
+/* Prioridade */
+.check-prioridade {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background-color: var(--fundo);
+  cursor: pointer;
+}
+
+.check-prioridade input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--coral);
+}
+
+.check-prioridade span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.4;
+}
+
+.check-prioridade small {
+  font-size: 13px;
+  color: var(--texto-suave);
+}
+
+.btn-largo {
+  width: 100%;
+  justify-content: center;
+  font-size: 16px;
+}
+
+/* ==========================================
+   SENHA (o "papel" impresso)
+   ========================================== */
+.ticket-area {
+  position: sticky;
+  top: 100px;
+}
+
+/* Estado vazio: contorno tracejado de uma senha */
+.ticket-vazio {
+  padding: 44px 30px;
+  border: 2px dashed #c6dfdc;
+  border-radius: var(--raio);
+  text-align: center;
+}
+
+.ticket-vazio-numero {
+  display: block;
+  font-size: 64px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  line-height: 1.1;
+  color: #d3e7e4;
+  margin-bottom: 16px;
+}
+
+.ticket-vazio h3 {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.ticket-vazio p {
+  max-width: 300px;
+  margin: 0 auto;
+  font-size: 15px;
+  color: var(--texto-suave);
+}
+
+/* Senha preenchida */
+.ticket {
+  border-radius: var(--raio);
+  background-color: var(--branco);
+  box-shadow: 0 24px 50px rgba(18, 48, 47, 0.16);
+  text-align: center;
+  animation: imprimir 0.6s ease-out;
+}
+
+/* A senha "sai da impressora" quando é gerada */
+@keyframes imprimir {
+  from {
+    opacity: 0;
+    transform: translateY(-24px);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.ticket-topo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 26px 24px 22px;
+  border-radius: var(--raio) var(--raio) 0 0;
+  background-color: var(--verde);
+  color: var(--branco);
+}
+
+.ticket-status {
+  padding: 4px 12px;
+  border-radius: 50px;
+  background-color: rgba(255, 255, 255, 0.2);
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.ticket-label {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.t-numero {
+  font-size: 76px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  line-height: 1.05;
+}
+
+.t-tipo {
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+/* Prioridade: o topo da senha fica coral */
+.ticket.prioritaria .ticket-topo {
+  background-color: var(--coral);
+}
+
+/* Picote: linha tracejada com dois "furinhos" nas laterais */
+.ticket-picote {
+  position: relative;
+  height: 2px;
+  margin: 0 22px;
+  border-top: 2px dashed var(--borda);
+}
+
+.ticket-picote::before,
+.ticket-picote::after {
+  content: "";
+  position: absolute;
+  top: -13px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--fundo);
+}
+
+.ticket-picote::before {
+  left: -34px;
+}
+
+.ticket-picote::after {
+  right: -34px;
+}
+
+.ticket-corpo {
+  padding: 22px 24px 26px;
+}
+
+.t-ubs {
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.t-info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.t-info div {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 6px;
+  border-radius: 14px;
+  background-color: var(--fundo);
+  line-height: 1.3;
+}
+
+.t-info strong {
+  font-size: 20px;
+}
+
+.t-info span {
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+.t-frase {
+  margin: 12px 0 22px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+.barra-preenchida {
+  transition: width 0.8s ease;
+}
+
+/* ---------- Sem celular ---------- */
+.sem-celular {
+  padding-bottom: 90px;
+}
+
+.sem-celular-box {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.sem-celular-box > div:last-child {
+  max-width: 680px;
+}
+
+.sem-celular-icone {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background-color: var(--coral-claro);
+  color: var(--coral);
+}
+
+.sem-celular h2 {
+  font-size: 22px;
+  margin-bottom: 4px;
+}
+
+.sem-celular p {
+  color: var(--texto-suave);
+}
+
+/* ==========================================
+   RESPONSIVO
+   ========================================== */
+@media (max-width: 960px) {
+  .senha-layout {
+    grid-template-columns: 1fr;
+  }
+
+  /* No celular a senha aparece logo abaixo do formulário */
+  .ticket-area {
+    position: static;
+  }
+
+  .pag-topo h1 {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 560px) {
+  .pag-topo h1 {
+    font-size: 30px;
+    letter-spacing: -1px;
+  }
+
+  .form-card {
+    padding: 22px 18px;
+  }
+
+  .modo {
+    font-size: 14px;
+  }
+
+  /* Opção da UBS: nome em cima, fila embaixo */
+  .opcao-caixa {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .t-numero {
+    font-size: 60px;
+  }
+
+  .sem-celular-box {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* Quem prefere menos movimento não vê a animação */
+@media (prefers-reduced-motion: reduce) {
+  .ticket {
+    animation: none;
+  }
+
+  .barra-preenchida {
+    transition: none;
+  }
+}
