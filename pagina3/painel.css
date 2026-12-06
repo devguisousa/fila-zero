@@ -1,0 +1,150 @@
+.pagina-painel {
+  background-color: var(--fundo);
+}
+
+.painel-cabecalho {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.painel-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 40px;
+  align-items: start;
+  padding-top: 36px;
+  padding-bottom: 90px;
+}
+
+.chamada-atual {
+  padding: 28px 30px;
+  box-shadow: var(--sombra);
+}
+
+#numero-atual {
+  font-size: 64px;
+  letter-spacing: 2px;
+}
+
+.chamada-atual small {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.chamada-atual.nova {
+  animation: chamar 0.8s ease;
+}
+
+.chamada-atual.nova #numero-atual {
+  animation: aparecer 0.5s ease;
+}
+
+@keyframes chamar {
+  0% { box-shadow: 0 0 0 0 rgba(250, 83, 61, 0.6); }
+  100% { box-shadow: 0 0 0 22px rgba(250, 83, 61, 0); }
+}
+
+.painel-resumo div {
+  background-color: var(--branco);
+  border: 1px solid var(--borda);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.fila-card {
+  margin-top: 24px;
+  padding: 28px;
+  border-radius: var(--raio);
+  background-color: var(--branco);
+  border: 1px solid var(--borda);
+}
+
+.fila-card h2,
+.form-card h2 {
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+
+.filtros {
+  justify-content: flex-start;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.filtros .aba {
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+.proximos li {
+  animation: aparecer 0.4s ease;
+}
+
+.proximos li:last-child {
+  border-bottom: none;
+}
+
+.proximos .tag-balcao {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.fila-vazia {
+  padding: 30px 0 10px;
+  text-align: center;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+.form-descricao {
+  margin: -6px 0 20px;
+  font-size: 15px;
+  color: var(--texto-suave);
+}
+
+.check-prioridade {
+  margin: 20px 0;
+}
+
+.ticket {
+  margin-top: 24px;
+}
+
+@media (max-width: 960px) {
+  .painel-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .painel-cabecalho {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .chamada-atual {
+    padding: 22px;
+  }
+
+  #numero-atual {
+    font-size: 46px;
+  }
+
+  .fila-card {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chamada-atual.nova,
+  .chamada-atual.nova #numero-atual,
+  .proximos li {
+    animation: none;
+  }
+}
