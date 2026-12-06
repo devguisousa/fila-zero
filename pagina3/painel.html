@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel da UBS | Fila Zero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../pagina1/style.css">
+  <link rel="stylesheet" href="../pagina2/senha.css">
+  <link rel="stylesheet" href="painel.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-content">
+      <a href="../pagina1/index.html" class="logo"><span class="logo-icon">0</span>Fila<strong>Zero</strong></a>
+      <nav class="menu" id="menu">
+        <a href="../pagina1/index.html#inicio" class="menu-link">Início</a>
+        <a href="../pagina1/index.html#como-funciona" class="menu-link">Como funciona</a>
+        <a href="../pagina1/index.html#unidades" class="menu-link">Unidades</a>
+        <a href="painel.html" class="menu-link ativo">Para a UBS</a>
+        <a href="../pagina1/index.html#duvidas" class="menu-link">Dúvidas</a>
+      </nav>
+      <a href="../pagina2/senha.html" class="btn btn-primario btn-header">Pegar senha</a>
+      <button class="btn-menu" id="btn-menu" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="pagina-painel">
+
+    <section class="pag-topo">
+      <div class="container painel-cabecalho">
+        <div>
+          <nav class="trilha" aria-label="Você está em">
+            <a href="../pagina1/index.html">Início</a>
+            <span>/</span>
+            Painel da UBS
+          </nav>
+          <h1>Painel da recepção</h1>
+          <p>UBS Jardim das Flores · chame as senhas e acompanhe a fila do dia.</p>
+        </div>
+        <span class="etiqueta">
+          <span class="ponto-vivo"></span>
+          Ao vivo · <span id="relogio">--:--</span>
+        </span>
+      </div>
+    </section>
+
+    <section class="container painel-layout">
+
+      <div>
+        <div class="chamada-atual" id="chamada" aria-live="polite">
+          <div>
+            <span>Chamando agora</span>
+            <strong id="numero-atual">A-044</strong>
+            <small id="servico-atual">Clínico geral</small>
+          </div>
+          <div class="chamada-sala">
+            <span>Sala</span>
+            <strong id="sala-atual">2</strong>
+          </div>
+        </div>
+
+        <div class="painel-resumo">
+          <div><strong id="total-atendidos">86</strong><span>atendidos hoje</span></div>
+          <div><strong id="total-fila">0</strong><span>na fila</span></div>
+          <div><strong id="total-espera">0 min</strong><span>espera estimada</span></div>
+        </div>
+
+        <button type="button" class="btn btn-coral btn-largo" id="btn-chamar">
+          Chamar próxima senha
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        </button>
+
+        <div class="fila-card">
+          <h2>Próximas senhas</h2>
+
+          <div class="abas filtros">
+            <button type="button" class="aba ativa" data-filtro="Todos">Todos</button>
+            <button type="button" class="aba" data-filtro="Clínico geral">🩺 Clínico</button>
+            <button type="button" class="aba" data-filtro="Vacinação">💉 Vacinação</button>
+            <button type="button" class="aba" data-filtro="Odontologia">🦷 Odonto</button>
+            <button type="button" class="aba" data-filtro="Exames">🧪 Exames</button>
+          </div>
+
+          <ul class="proximos" id="lista-fila"></ul>
+          <p class="fila-vazia" id="fila-vazia" hidden>Nenhuma senha na fila por aqui 🎉</p>
+        </div>
+      </div>
+
+      <aside>
+        <form class="form-card" id="form-balcao">
+          <h2>Senha de balcão</h2>
+          <p class="form-descricao">Para quem chegou sem celular. A senha entra na mesma fila do app.</p>
+
+          <p class="rotulo">Tipo de atendimento</p>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="servico" value="Clínico geral" checked><span>Clínico geral</span></label>
+            <label class="chip"><input type="radio" name="servico" value="Vacinação"><span>Vacinação</span></label>
+            <label class="chip"><input type="radio" name="servico" value="Odontologia"><span>Odontologia</span></label>
+            <label class="chip"><input type="radio" name="servico" value="Exames"><span>Exames</span></label>
+          </div>
+
+          <label class="check-prioridade">
+            <input type="checkbox" id="prioridade">
+            <span>
+              <strong>Atendimento prioritário</strong>
+              <small>Idosos (60+), gestantes, lactantes e pessoas com deficiência</small>
+            </span>
+          </label>
+
+          <button type="submit" class="btn btn-primario btn-largo">Gerar senha</button>
+        </form>
+
+        <div class="ticket" id="ticket" hidden>
+          <div class="ticket-topo">
+            <span class="ticket-status">Senha impressa</span>
+            <span class="ticket-label">Entregue ao paciente</span>
+            <strong class="t-numero" id="t-numero">B-000</strong>
+            <span class="t-tipo" id="t-tipo"></span>
+          </div>
+          <div class="ticket-picote"></div>
+          <div class="ticket-corpo">
+            <div class="t-info">
+              <div><strong id="t-posicao">0</strong><span>posição</span></div>
+              <div><strong id="t-antes">0</strong><span>pessoas antes</span></div>
+              <div><strong id="t-espera">0 min</strong><span>de espera</span></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-content">
+      <div>
+        <a href="../pagina1/index.html" class="logo logo-branca"><span class="logo-icon">0</span>Fila<strong>Zero</strong></a>
+        <p>Saúde pública sem espera.</p>
+      </div>
+      <nav class="rodape-links">
+        <a href="../pagina1/index.html">Início</a><a href="../pagina2/senha.html">Pegar senha</a><a href="painel.html">Painel da UBS</a>
+      </nav>
+    </div>
+    <p class="rodape-copy">© 2026 Fila Zero · Projeto acadêmico</p>
+  </footer>
+
+  <script src="painel.js"></script>
+</body>
+</html>

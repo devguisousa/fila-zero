@@ -744,6 +744,10 @@ button {
   color: var(--coral);
 }
 
+.painel-texto .btn {
+  margin-top: 24px;
+}
+
 /* Janela que imita um navegador */
 .janela {
   border-radius: var(--raio);
